@@ -99,3 +99,13 @@
   top: 6px;
   transform: rotate(-45deg);
 }
+
+@media (max-width: 900px) {
+  /* iOS drops a sticky bar while the page scrolls. Pin it to the screen. */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}

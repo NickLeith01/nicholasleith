@@ -181,4 +181,9 @@ p {
     --header-h: 56px;
     --menu-w: 100vw;
   }
+
+  /* Header is fixed on phones, so keep the page from sitting underneath it. */
+  .site-shell {
+    padding-top: var(--header-h);
+  }
 }
