@@ -1,6 +1,24 @@
 .footer {
-  background: #111;
-  color: #fff;
-  padding: 1rem var(--page-pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  background: #fff;
+  color: #111;
+  border-top: var(--keyline);
+  padding: 1rem var(--page-pad) calc(1rem + env(safe-area-inset-bottom, 0px));
   font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
 }

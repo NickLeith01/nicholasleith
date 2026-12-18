@@ -179,6 +179,6 @@ p {
 @media (max-width: 900px) {
   :root {
     --header-h: 56px;
-    --menu-w: 82vw;
+    --menu-w: 100vw;
   }
 }

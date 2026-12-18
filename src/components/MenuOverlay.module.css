@@ -22,6 +22,12 @@
   transform: translateX(0);
 }
 
+@media (max-width: 900px) {
+  .panel {
+    border-left: 0;
+  }
+}
+
 .slider {
   display: flex;
   width: 200%;

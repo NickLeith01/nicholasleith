@@ -1,12 +1,10 @@
-import { ARTIST } from "@/data/catalog";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <span>
-        © {new Date().getFullYear()} {ARTIST.displayName}
-      </span>
+      <p>© 2026 NICHOLAS LEITH</p>
+      <p>Site by LEITH STUDIOS</p>
     </footer>
   );
 }

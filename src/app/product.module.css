@@ -54,9 +54,10 @@
 }
 
 .share {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.4rem;
+  width: fit-content;
   margin-top: 1rem;
   font-size: 0.9rem;
   background: none;

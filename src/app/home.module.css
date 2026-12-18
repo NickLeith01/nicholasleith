@@ -7,7 +7,8 @@
   position: sticky;
   top: calc(var(--header-h) - 1px);
   z-index: 0;
-  height: calc(100vh - var(--header-h));
+  /* svh = visible screen with the phone browser bar showing */
+  height: calc(100svh - var(--header-h));
   min-height: 36rem;
   overflow: hidden;
   background: #fff;
@@ -63,7 +64,7 @@
 .scrollCue {
   position: absolute;
   left: var(--page-pad);
-  bottom: 1.6rem;
+  bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -201,7 +202,13 @@ a.split:hover {
   margin: 4.25rem 0 0;
 }
 
-.aboutSection,
+/* Land past the stick point so the About bar shares the header keyline.
+   Stopping at the header height left the bar 1px low and the line looked double. */
+.aboutSection {
+  scroll-margin-top: calc(var(--header-h) - 2px);
+}
+
+/* Contact sits below the About bar, so clear both. */
 .contactAnchor {
   scroll-margin-top: calc(var(--header-h) + 4.5rem);
 }
@@ -266,6 +273,10 @@ a.split:hover {
 }
 
 @media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+  }
+
   .split {
     grid-template-columns: 1fr;
     min-height: 0;

@@ -18,15 +18,25 @@ export function HoverTile({ href, image, imageHover, title, lines, sold }: Props
   const [ready, setReady] = useState(false);
   /** Defer room/hover shots until needed — grids were downloading 2× every tile. */
   const [hoverSrc, setHoverSrc] = useState<string | undefined>(undefined);
+  const [hoverReady, setHoverReady] = useState(false);
+  const hoverRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setReady(false);
     setHoverSrc(undefined);
+    setHoverReady(false);
     const node = primaryRef.current;
     if (node?.complete && node.naturalWidth > 0) {
       setReady(true);
     }
   }, [image, imageHover]);
+
+  useEffect(() => {
+    const node = hoverRef.current;
+    if (node?.complete && node.naturalWidth > 0) {
+      setHoverReady(true);
+    }
+  }, [hoverSrc]);
 
   function ensureHover() {
     setHoverSrc((current) => current ?? imageHover);
@@ -54,10 +64,12 @@ export function HoverTile({ href, image, imageHover, title, lines, sold }: Props
         {hoverSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            className={styles.secondary}
+            ref={hoverRef}
+            className={`${styles.secondary} ${hoverReady ? styles.secondaryReady : ""}`}
             src={hoverSrc}
             alt=""
             decoding="async"
+            onLoad={() => setHoverReady(true)}
           />
         ) : null}
       </div>

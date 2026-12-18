@@ -47,7 +47,8 @@
   pointer-events: none;
 }
 
-.tile:hover .ready .secondary {
+/* Fade only after the hover shot has decoded — first paint otherwise pops in. */
+.tile:hover .ready .secondaryReady {
   opacity: 1;
   transform: scale(1);
 }
