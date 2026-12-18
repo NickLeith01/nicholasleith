@@ -50,9 +50,14 @@ function nextFrame() {
   });
 }
 
+function scrollPageToTop() {
+  window.scrollTo({ top: 0, behavior: "auto" });
+  document.querySelector(".site-push")?.scrollTo({ top: 0, behavior: "auto" });
+}
+
 function scrollToHash(hash: string) {
   if (!hash || hash === "#") {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    scrollPageToTop();
     return;
   }
   const id = decodeURIComponent(hash.replace(/^#/, ""));
@@ -60,7 +65,7 @@ function scrollToHash(hash: string) {
   if (el) {
     el.scrollIntoView({ behavior: "auto", block: "start" });
   } else {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    scrollPageToTop();
   }
 }
 
@@ -189,7 +194,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     const reveal = async () => {
       const hash = window.location.hash;
       if (!hash || hash === "#") {
-        window.scrollTo({ top: 0, behavior: "auto" });
+        scrollPageToTop();
       }
       setVeilOn(true);
       await nextFrame();

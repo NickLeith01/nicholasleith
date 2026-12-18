@@ -27,7 +27,7 @@
 .heroPin {
   position: sticky;
   /* Flush under the fixed header — avoids a white seam during any residual bounce */
-  top: calc(var(--header-h) - 1px);
+  top: var(--stick-top);
   z-index: 0;
   line-height: 0;
   background: #fff;
@@ -49,7 +49,7 @@
 /* Shared with home sticky section bars */
 .stickyLabel {
   position: sticky;
-  top: calc(var(--header-h) - 1px);
+  top: var(--stick-top);
   z-index: 51;
   background: #fff;
   margin-top: -1px;

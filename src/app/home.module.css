@@ -5,7 +5,7 @@
 
 .hero {
   position: sticky;
-  top: calc(var(--header-h) - 1px);
+  top: var(--stick-top);
   z-index: 0;
   /* svh = visible screen with the phone browser bar showing */
   height: calc(100svh - var(--header-h));
@@ -92,7 +92,7 @@
 .stickyLabel {
   position: sticky;
   /* Sit 1px under the header so our top keyline shares the header’s bottom rule */
-  top: calc(var(--header-h) - 1px);
+  top: var(--stick-top);
   /* Above menu dim (50), below menu panel (55) — keeps the bar pure white */
   z-index: 51;
   background: #fff;
@@ -298,5 +298,13 @@ a.split:hover {
   .stickyLabel {
     font-size: 22px;
     line-height: 28px;
+  }
+
+  .aboutSection {
+    scroll-margin-top: -2px;
+  }
+
+  .contactAnchor {
+    scroll-margin-top: 4.5rem;
   }
 }

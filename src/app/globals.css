@@ -7,6 +7,8 @@
   --soft: #f5f5f5;
   --keyline: 1px solid #111111;
   --header-h: 64px;
+  /* Where section bars stick. Phones scroll below the header, so this drops to the top of that area. */
+  --stick-top: calc(var(--header-h) - 1px);
   --sticky-h: 44px;
   --menu-w: min(28vw, 340px);
   /* slow → fast → slow, matched to reference gallery feel */
@@ -180,10 +182,38 @@ p {
   :root {
     --header-h: 56px;
     --menu-w: 100vw;
+    --stick-top: -1px;
   }
 
-  /* Header is fixed on phones, so keep the page from sitting underneath it. */
+  /* Scroll the page under the header. iPhone Chrome drops a sticky or fixed bar
+     when the document itself scrolls. */
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
   .site-shell {
-    padding-top: var(--header-h);
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  header {
+    flex-shrink: 0;
+  }
+
+  .site-push {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+  }
+
+  html.nav-open .site-push {
+    overflow: hidden;
   }
 }
