@@ -1,0 +1,8 @@
+.img {
+  opacity: 0;
+  transition: opacity 720ms ease-in-out;
+}
+
+.loaded {
+  opacity: 1;
+}

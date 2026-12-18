@@ -1,0 +1,32 @@
+.form {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: 3.2rem;
+  max-width: 48rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+}
+
+.form input,
+.form textarea {
+  border: 1px solid var(--rule);
+  padding: 1.2rem 1.4rem;
+  background: #fff;
+  width: 100%;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 1.4rem;
+  margin: 0;
+}

@@ -1,0 +1,127 @@
+.wrap {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  max-width: 26rem;
+}
+
+.select,
+.qty {
+  border: 1px solid var(--rule-strong);
+  padding: 0.7rem 0.85rem;
+  background: #fff;
+  width: 100%;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+}
+
+.qtyControl button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 2.2rem;
+  height: 2.2rem;
+  cursor: pointer;
+}
+
+.qtyControl span {
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.price {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sold {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 70;
+}
+
+.modal {
+  position: fixed;
+  top: calc(var(--header-h) + 4.5rem);
+  right: max(var(--page-pad), calc((100vw - 1700px) / 2 + var(--page-pad)));
+  width: min(22rem, calc(100vw - 2rem));
+  background: #fff;
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  padding: 1.1rem 1.15rem 1.25rem;
+  z-index: 80;
+}
+
+.modalHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.modalHead button {
+  appearance: none;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modalItem {
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modalItem img {
+  width: 4.2rem;
+  height: 4.2rem;
+  object-fit: cover;
+}
+
+.modalActions {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.modalActions a {
+  text-align: center;
+}
+
+.continue {
+  display: block;
+  text-align: center;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}

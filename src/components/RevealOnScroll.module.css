@@ -1,0 +1,32 @@
+.reveal {
+  width: 100%;
+}
+
+.text {
+  /* keep content-sized so parent flex can vertical-centre the block */
+  width: 100%;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 720ms ease-in-out,
+    transform 820ms ease-in-out;
+}
+
+.image {
+  height: 100%;
+  background: #fff;
+}
+
+.image :is(img, picture) {
+  opacity: 0;
+  transition: opacity 720ms ease-in-out;
+}
+
+.visible.text {
+  opacity: 1;
+  transform: none;
+}
+
+.visible.image :is(img, picture) {
+  opacity: 1;
+}

@@ -1,0 +1,291 @@
+.homePage {
+  position: relative;
+  background: #fff;
+}
+
+.hero {
+  position: sticky;
+  top: calc(var(--header-h) - 1px);
+  z-index: 0;
+  height: calc(100vh - var(--header-h));
+  min-height: 36rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+
+.heroMedia video,
+.heroMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.heroMedia video {
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.heroMedia video.heroVideoReady {
+  opacity: 1;
+}
+
+.heroTitle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: clamp(56px, 10vw, 120px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: #111111;
+  pointer-events: none;
+  text-align: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  z-index: 1;
+}
+
+.heroTitleReady {
+  opacity: 1;
+}
+
+.scrollCue {
+  position: absolute;
+  left: var(--page-pad);
+  bottom: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: #111;
+  opacity: 0;
+  transition: opacity 700ms ease 180ms;
+  z-index: 1;
+}
+
+.scrollCueReady {
+  opacity: 1;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+}
+
+.section {
+  position: relative;
+}
+
+.stickyLabel {
+  position: sticky;
+  /* Sit 1px under the header so our top keyline shares the header’s bottom rule */
+  top: calc(var(--header-h) - 1px);
+  /* Above menu dim (50), below menu panel (55) — keeps the bar pure white */
+  z-index: 51;
+  background: #fff;
+  /* Overlap neighbouring keylines so stacked 1px rules don’t look thicker */
+  margin-top: -1px;
+  border-top: var(--keyline);
+  border-bottom: var(--keyline);
+  /* Match Menu → Originals row: 19 + 25 + 18 = 62px between keylines */
+  padding: 19px var(--page-pad) 18px;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+  color: #111111;
+}
+
+.split {
+  display: grid;
+  /* Match About portrait width so feature images meet the same vertical seam */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  min-height: 70vh;
+  /* No bottom border — next sticky label supplies the shared keyline */
+  border-bottom: 0;
+  color: inherit;
+}
+
+a.split:hover {
+  opacity: 1;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4rem var(--page-pad);
+  min-height: 100%;
+}
+
+/* Category rows: rule runs to the image edge (Craig-Martin style) */
+.split:not(.contactSplit) .copy {
+  padding: 4rem 0 4rem var(--page-pad);
+}
+
+.copyInner {
+  max-width: 32rem;
+}
+
+.split:not(.contactSplit) .copyInner {
+  max-width: none;
+  width: 100%;
+}
+
+.kicker {
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: clamp(36px, 4.2vw, 55px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -1.7px;
+  color: #111111;
+  margin-bottom: 1rem;
+}
+
+.rule {
+  border: 0;
+  border-top: var(--keyline);
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 0 1.1rem;
+}
+
+.split:not(.contactSplit) .rule {
+  max-width: none;
+}
+
+.copy p {
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.3px;
+  color: #111111;
+}
+
+.copy .bio {
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 38px;
+  letter-spacing: -0.3px;
+  color: #111111;
+}
+
+.copy .bioCta {
+  margin-top: 1.35em;
+}
+
+.aboutCopyInner {
+  max-width: none;
+  width: 100%;
+}
+
+.aboutRule {
+  border: 0;
+  border-top: var(--keyline);
+  width: 100%;
+  margin: 4.25rem 0 0;
+}
+
+.aboutSection,
+.contactAnchor {
+  scroll-margin-top: calc(var(--header-h) + 4.5rem);
+}
+
+/* Keylines between stacked category rows under one sticky header */
+.section > a.split + a.split {
+  border-top: var(--keyline);
+}
+
+.media {
+  min-height: 28rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contactSplit {
+  border-bottom: var(--keyline);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+}
+
+.contactSplit .media {
+  min-height: 32rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 4.25rem;
+  max-width: 24rem;
+}
+
+.form h3 {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.form input,
+.form textarea {
+  border: 0;
+  border-bottom: var(--keyline);
+  padding: 0.55rem 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-bottom-color: #000;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .copy {
+    padding: 2.4rem var(--page-pad);
+  }
+
+  .media {
+    min-height: 22rem;
+    order: -1;
+  }
+
+  .contactSplit .media {
+    order: -1;
+  }
+
+  .stickyLabel {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}

@@ -1,0 +1,101 @@
+.header {
+  /* Sticky (not fixed) so any residual overscroll moves the bar with the page —
+     white gap appears above the menu, same as the MCM reference, instead of
+     splitting between header and sticky heroes. */
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-pad);
+  background: #fff;
+  border-bottom: var(--keyline);
+}
+
+.logo {
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.3px;
+  color: #111;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.basket,
+.menuBtn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.3px;
+  color: #111;
+}
+
+.basket:hover,
+.menuBtn:hover {
+  opacity: 1;
+  color: #515656;
+}
+
+.basket svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.count {
+  font-size: 0.75rem;
+  min-width: 1rem;
+  text-align: center;
+}
+
+.menuIcon {
+  position: relative;
+  width: 16px;
+  height: 12px;
+  display: inline-block;
+}
+
+.menuIcon span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #111;
+  transition:
+    transform var(--menu-duration) var(--menu-ease),
+    top var(--menu-duration) var(--menu-ease);
+}
+
+.menuIcon span:first-child {
+  top: 3px;
+}
+
+.menuIcon span:last-child {
+  top: 9px;
+}
+
+.menuBtnOpen .menuIcon span:first-child {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.menuBtnOpen .menuIcon span:last-child {
+  top: 6px;
+  transform: rotate(-45deg);
+}

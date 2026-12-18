@@ -1,0 +1,186 @@
+.page {
+  padding: 1.4rem var(--page-pad) 4rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1rem;
+}
+
+.head h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.tableHead,
+.row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.5fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.tableHead {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.item img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.qtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+}
+
+.qtyControl button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.qtyControl span {
+  min-width: 1.4rem;
+  text-align: center;
+}
+
+.trash {
+  appearance: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.total {
+  text-align: right;
+  font-weight: 600;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 22rem;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.notes {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.notes textarea {
+  border: 1px solid var(--rule);
+  padding: 0.8rem;
+  width: 100%;
+  background: #fff;
+}
+
+.checkoutCol {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.express {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.express button {
+  border: 0;
+  padding: 0.7rem 0.4rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.shop {
+  background: #5a31f4;
+  color: #fff;
+}
+
+.paypal {
+  background: #ffc439;
+  color: #003087;
+}
+
+.gpay {
+  background: #111;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .tableHead {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .total {
+    text-align: left;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,107 @@
+.hero {
+  position: relative;
+  background: #fff;
+  line-height: 0;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+/* Match MCM gallery proportions (~13% side margins, ~6% column gutter) */
+.categoryPage,
+.section {
+  --gallery-inline: clamp(1.25rem, 12.7vw, 14rem);
+  --gallery-gutter: clamp(1.5rem, 6.4vw, 7rem);
+}
+
+/* Category pages: hero stays pinned inside this tall block; sheet covers it */
+.categoryPage {
+  position: relative;
+  background: #fff;
+}
+
+.heroPin {
+  position: sticky;
+  /* Flush under the fixed header — avoids a white seam during any residual bounce */
+  top: calc(var(--header-h) - 1px);
+  z-index: 0;
+  line-height: 0;
+  background: #fff;
+}
+
+.heroPin img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+}
+
+/* Shared with home sticky section bars */
+.stickyLabel {
+  position: sticky;
+  top: calc(var(--header-h) - 1px);
+  z-index: 51;
+  background: #fff;
+  margin-top: -1px;
+  border-top: var(--keyline);
+  border-bottom: var(--keyline);
+  padding: 19px var(--gallery-inline, var(--page-pad)) 18px;
+  font-family: var(--font-sans), Inter, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: -0.3px;
+  color: #111111;
+}
+
+.toolbar {
+  padding: 1.1rem var(--gallery-inline, var(--page-pad)) 0.4rem;
+  font-size: 0.9rem;
+}
+
+.section {
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Wider tiles + MCM-like gutter (was capped at 1120px with tight gap) */
+  column-gap: var(--gallery-gutter, clamp(1.5rem, 6.4vw, 7rem));
+  row-gap: clamp(2.8rem, 4vw, 4.5rem);
+  width: 100%;
+  margin-inline: 0;
+  padding: 1.8rem var(--gallery-inline, clamp(1.25rem, 12.7vw, 14rem)) 5rem;
+  box-sizing: border-box;
+}
+
+/* Keep empty category sections tall enough for sticky headers to replace */
+.sectionSpacer {
+  min-height: min(55vh, 28rem);
+}
+
+@media (max-width: 900px) {
+  .categoryPage,
+  .section {
+    --gallery-inline: var(--page-pad);
+    --gallery-gutter: 2.6rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 2.6rem;
+    width: 100%;
+    padding: 1.4rem var(--page-pad) 5rem;
+  }
+}
