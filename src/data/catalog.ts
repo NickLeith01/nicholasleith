@@ -493,20 +493,6 @@ export const originals: OriginalProduct[] = [
     gallery: KELMSCOTT_GALLERY,
     category: "squiggles",
   },
-  {
-    slug: "south-of-france",
-    title: "South of France",
-    year: 2026,
-    medium: "Digital print",
-    dimensions: "A5 (148 × 210mm)",
-    priceGBP: 1,
-    shippingTier: "small",
-    description: "Digital print on paper. A5.",
-    image: "/art/south-of-france-product.jpg",
-    imageHover: "/art/south-of-france-product.jpg",
-    gallery: ["/art/south-of-france-product.jpg"],
-    category: "squiggles",
-  },
 ];
 
 const PRINT_LAKESIDE_COTTAGE_GALLERY = [
